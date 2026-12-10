@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "BeautyService": {
+      "title": "BeautyService",
+      "description": "Salon treatment offered by Sri Bounce Ladies Parlour",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "cat": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "desc": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "dur": { "type": "number" },
+        "priceNumeric": { "type": "number" },
+        "consult": { "type": "boolean" },
+        "img": { "type": "string", "minLength": 1, "maxLength": 700000 },
+        "enabled": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["id", "name", "cat", "desc", "dur", "consult", "img", "enabled"]
+    },
+    "BeautyPackage": {
+      "title": "BeautyPackage",
+      "description": "Promotional festive or seasonal beauty package",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "price": { "type": "number" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "duration": { "type": "number" },
+        "validity": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Active", "Upcoming", "Sold Out", "Expired"] },
+        "img": { "type": "string", "minLength": 1, "maxLength": 700000 },
+        "items": { "type": "array" },
+        "popular": { "type": "boolean" },
+        "badgeText": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["id", "price", "title", "duration", "validity", "status", "img", "items"]
+    },
+    "AppointmentBooking": {
+      "title": "AppointmentBooking",
+      "description": "Private customer appointment booking containing customer PII (admin-only read)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lookupKey": { "type": "string", "minLength": 12, "maxLength": 160, "pattern": "^[A-Z0-9\\-]+_[6-9][0-9]{9}$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "mobile": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[6-9][0-9]{9}$" },
+        "email": { "type": "string", "maxLength": 150 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "items": { "type": "array" },
+        "servicesSummary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "timeSlot": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "totalDuration": { "type": "number" },
+        "confirmedAmount": { "type": "number" },
+        "hasEnquiryItems": { "type": "boolean" },
+        "paymentStatus": { "type": "string", "enum": ["Pay at Parlour", "Paid"] },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed", "Rejected", "No Show", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "lookupKey",
+        "customerName",
+        "mobile",
+        "items",
+        "servicesSummary",
+        "date",
+        "timeSlot",
+        "totalDuration",
+        "confirmedAmount",
+        "hasEnquiryItems",
+        "paymentStatus",
+        "status",
+        "createdAt"
+      ]
+    },
+    "BookedSlot": {
+      "title": "BookedSlot",
+      "description": "Anonymized occupied time slot marker with zero PII for public slot availability",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "timeSlot": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "date", "timeSlot", "active", "createdAt"]
+    },
+    "BookingReceipt": {
+      "title": "BookingReceipt",
+      "description": "Non-PII appointment receipt keyed by BOOKINGID_MOBILE for self-service status check, reschedule, or cancellation",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "servicesSummary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "timeSlot": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "totalDuration": { "type": "number" },
+        "confirmedAmount": { "type": "number" },
+        "hasEnquiryItems": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed", "Rejected", "No Show", "Cancelled"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bookingId",
+        "servicesSummary",
+        "date",
+        "timeSlot",
+        "totalDuration",
+        "confirmedAmount",
+        "hasEnquiryItems",
+        "status",
+        "updatedAt"
+      ]
+    },
+    "CustomerRecord": {
+      "title": "CustomerRecord",
+      "description": "Private CRM customer record containing PII and salon notes (admin-only)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "mobile": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[6-9][0-9]{9}$" },
+        "lastVisit": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "visits": { "type": "number" },
+        "recordedSpend": { "type": "number" },
+        "internalNotes": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "name", "mobile", "lastVisit", "visits", "recordedSpend", "internalNotes"]
+    },
+    "Advertisement": {
+      "title": "Advertisement",
+      "description": "Promotional banner or festive advertisement campaign",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "campaign": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "format": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "placement": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "ctaText": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "ctaRoute": { "type": "string", "enum": ["/", "/services", "/offers", "/book"] },
+        "schedule": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Active", "Scheduled", "Expired"] },
+        "impressions": { "type": "number" },
+        "clicks": { "type": "number" },
+        "attributedBookings": { "type": "number" },
+        "desktopPoster": { "type": "string", "minLength": 1, "maxLength": 700000 },
+        "mobilePoster": { "type": "string", "minLength": 1, "maxLength": 700000 },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subcopy": { "type": "string", "minLength": 1, "maxLength": 300 }
+      },
+      "required": [
+        "id",
+        "name",
+        "campaign",
+        "type",
+        "format",
+        "placement",
+        "ctaText",
+        "ctaRoute",
+        "schedule",
+        "status",
+        "impressions",
+        "clicks",
+        "attributedBookings",
+        "desktopPoster",
+        "mobilePoster",
+        "headline",
+        "subcopy"
+      ]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Public gallery showcase photo",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "img": { "type": "string", "minLength": 1, "maxLength": 700000 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "publicVisible": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "img", "title", "category", "publicVisible"]
+    },
+    "SalonConfig": {
+      "title": "SalonConfig",
+      "description": "Storefront configuration documents (monthlyOffer, slotRules, heroSlides, content, settings)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 }
+      }
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized salon administrator document keyed by Firebase Auth UID",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/BeautyService" },
+      "description": "Public beauty services menu; disabled services readable only by admin"
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/BeautyPackage" },
+      "description": "Festive and seasonal beauty packages"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/AppointmentBooking" },
+      "description": "Private customer bookings with PII; guest create allowed as Pending/Pay at Parlour, reads and management restricted to admin"
+    },
+    "/bookedSlots/{bookingId}": {
+      "schema": { "$ref": "#/entities/BookedSlot" },
+      "description": "Anonymized date + timeSlot markers for checking slot availability without leaking customer PII"
+    },
+    "/bookingReceipts/{lookupKey}": {
+      "schema": { "$ref": "#/entities/BookingReceipt" },
+      "description": "Non-PII receipt keyed by BOOKINGID_MOBILE enabling self-service lookup, reschedule, or cancel without list access"
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CustomerRecord" },
+      "description": "Private CRM directory restricted strictly to verified salon admin"
+    },
+    "/ads/{adId}": {
+      "schema": { "$ref": "#/entities/Advertisement" },
+      "description": "Salon advertisements; active ads public-readable, admin manages campaigns"
+    },
+    "/gallery/{galleryId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Public gallery photos managed by admin"
+    },
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/SalonConfig" },
+      "description": "Public salon configuration documents: monthlyOffer, slotRules, heroSlides, content, settings"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Explicit admin RBAC membership documents"
+    }
+  }
+}

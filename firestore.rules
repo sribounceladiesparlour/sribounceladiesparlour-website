@@ -1,0 +1,326 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Primitive Helpers
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isEmailVerified() { return isSignedIn() && request.auth.token.email_verified == true; }
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function isValidLookupKey(key) {
+      return key is string && key.size() >= 12 && key.size() <= 160 && key.matches('^[A-Z0-9\\-]+_[6-9][0-9]{9}$');
+    }
+    function isValidMobile(m) {
+      return m is string && m.size() == 10 && m.matches('^[6-9][0-9]{9}$');
+    }
+    function isValidDateStr(d) {
+      return d is string && d.size() == 10 && d.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+    function isSafeImageString(img) {
+      return img is string && img.size() >= 1 && img.size() <= 700000 && (
+        img.matches('^https?://.*') ||
+        img.matches('^/[^/].*') ||
+        img.matches('^data:image/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$')
+      );
+    }
+
+    function isAdmin() {
+      return isEmailVerified() && (
+        request.auth.token.email == 'sribounceladiesparlour@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // 3. Entity Validators
+    function isValidService(data) {
+      return data.keys().hasAll(['id', 'name', 'cat', 'desc', 'dur', 'consult', 'img', 'enabled']) &&
+        data.keys().hasOnly(['id', 'name', 'cat', 'desc', 'dur', 'priceNumeric', 'consult', 'img', 'enabled', 'featured', 'sortOrder']) &&
+        isValidId(data.id) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.cat is string && data.cat.size() >= 1 && data.cat.size() <= 80 &&
+        data.desc is string && data.desc.size() >= 1 && data.desc.size() <= 500 &&
+        data.dur is number && data.dur >= 5 && data.dur <= 600 &&
+        (!('priceNumeric' in data) || data.priceNumeric == null || (data.priceNumeric is number && data.priceNumeric >= 0)) &&
+        data.consult is bool &&
+        isSafeImageString(data.img) &&
+        data.enabled is bool &&
+        (!('featured' in data) || data.featured is bool) &&
+        (!('sortOrder' in data) || data.sortOrder is number);
+    }
+
+    function isValidPackage(data) {
+      return data.keys().hasAll(['id', 'price', 'title', 'duration', 'validity', 'status', 'img', 'items']) &&
+        data.keys().hasOnly(['id', 'price', 'title', 'duration', 'validity', 'status', 'img', 'items', 'popular', 'badgeText']) &&
+        isValidId(data.id) &&
+        data.price is number && data.price >= 0 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.duration is number && data.duration >= 15 && data.duration <= 600 &&
+        data.validity is string && data.validity.size() >= 1 && data.validity.size() <= 120 &&
+        data.status in ['Active', 'Upcoming', 'Sold Out', 'Expired'] &&
+        isSafeImageString(data.img) &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 20 && data.items[0] is string &&
+        (!('popular' in data) || data.popular is bool) &&
+        (!('badgeText' in data) || (data.badgeText is string && data.badgeText.size() <= 60));
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll([
+          'id', 'lookupKey', 'customerName', 'mobile', 'items', 'servicesSummary',
+          'date', 'timeSlot', 'totalDuration', 'confirmedAmount', 'hasEnquiryItems',
+          'paymentStatus', 'status', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'lookupKey', 'customerName', 'mobile', 'email', 'notes', 'items', 'servicesSummary',
+          'date', 'timeSlot', 'totalDuration', 'confirmedAmount', 'hasEnquiryItems',
+          'paymentStatus', 'status', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidLookupKey(data.lookupKey) &&
+        data.lookupKey == (data.id + '_' + data.mobile) &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 100 &&
+        isValidMobile(data.mobile) &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 150)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 400)) &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 20 && data.items[0] is map &&
+        data.servicesSummary is string && data.servicesSummary.size() >= 1 && data.servicesSummary.size() <= 400 &&
+        isValidDateStr(data.date) &&
+        data.timeSlot is string && data.timeSlot.size() >= 4 && data.timeSlot.size() <= 20 &&
+        data.totalDuration is number && data.totalDuration >= 5 && data.totalDuration <= 1200 &&
+        data.confirmedAmount is number && data.confirmedAmount >= 0 && data.confirmedAmount <= 500000 &&
+        data.hasEnquiryItems is bool &&
+        data.paymentStatus in ['Pay at Parlour', 'Paid'] &&
+        data.status in ['Pending', 'Confirmed', 'Completed', 'Rejected', 'No Show', 'Cancelled'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidBookedSlot(data, bookingId) {
+      return data.keys().hasAll(['bookingId', 'date', 'timeSlot', 'active', 'createdAt']) &&
+        data.keys().hasOnly(['bookingId', 'date', 'timeSlot', 'active', 'createdAt']) &&
+        isValidId(data.bookingId) &&
+        data.bookingId == bookingId &&
+        isValidDateStr(data.date) &&
+        data.timeSlot is string && data.timeSlot.size() >= 4 && data.timeSlot.size() <= 20 &&
+        data.active is bool &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidReceipt(data) {
+      return data.keys().hasAll([
+          'bookingId', 'servicesSummary', 'date', 'timeSlot',
+          'totalDuration', 'confirmedAmount', 'hasEnquiryItems', 'status', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'bookingId', 'servicesSummary', 'date', 'timeSlot',
+          'totalDuration', 'confirmedAmount', 'hasEnquiryItems', 'status', 'updatedAt'
+        ]) &&
+        isValidId(data.bookingId) &&
+        data.servicesSummary is string && data.servicesSummary.size() >= 1 && data.servicesSummary.size() <= 400 &&
+        isValidDateStr(data.date) &&
+        data.timeSlot is string && data.timeSlot.size() >= 4 && data.timeSlot.size() <= 20 &&
+        data.totalDuration is number && data.totalDuration >= 5 && data.totalDuration <= 1200 &&
+        data.confirmedAmount is number && data.confirmedAmount >= 0 && data.confirmedAmount <= 500000 &&
+        data.hasEnquiryItems is bool &&
+        data.status in ['Pending', 'Confirmed', 'Completed', 'Rejected', 'No Show', 'Cancelled'] &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCustomer(data) {
+      return data.keys().hasAll(['id', 'name', 'mobile', 'lastVisit', 'visits', 'recordedSpend', 'internalNotes']) &&
+        data.keys().hasOnly(['id', 'name', 'mobile', 'lastVisit', 'visits', 'recordedSpend', 'internalNotes']) &&
+        isValidId(data.id) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        isValidMobile(data.mobile) &&
+        data.lastVisit is string && data.lastVisit.size() >= 1 && data.lastVisit.size() <= 40 &&
+        data.visits is number && data.visits >= 0 &&
+        data.recordedSpend is number && data.recordedSpend >= 0 &&
+        data.internalNotes is string && data.internalNotes.size() <= 500;
+    }
+
+    function isValidAd(data) {
+      return data.keys().hasAll([
+          'id', 'name', 'campaign', 'type', 'format', 'placement', 'ctaText', 'ctaRoute',
+          'schedule', 'status', 'impressions', 'clicks', 'attributedBookings',
+          'desktopPoster', 'mobilePoster', 'headline', 'subcopy'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'name', 'campaign', 'type', 'format', 'placement', 'ctaText', 'ctaRoute',
+          'schedule', 'status', 'impressions', 'clicks', 'attributedBookings',
+          'desktopPoster', 'mobilePoster', 'headline', 'subcopy'
+        ]) &&
+        isValidId(data.id) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.campaign is string && data.campaign.size() >= 1 && data.campaign.size() <= 80 &&
+        data.type is string && data.type.size() >= 1 && data.type.size() <= 80 &&
+        data.format is string && data.format.size() >= 1 && data.format.size() <= 100 &&
+        data.placement is string && data.placement.size() >= 1 && data.placement.size() <= 100 &&
+        data.ctaText is string && data.ctaText.size() >= 1 && data.ctaText.size() <= 50 &&
+        data.ctaRoute in ['/', '/services', '/offers', '/book'] &&
+        data.schedule is string && data.schedule.size() >= 1 && data.schedule.size() <= 80 &&
+        data.status in ['Active', 'Scheduled', 'Expired'] &&
+        data.impressions is number && data.impressions >= 0 &&
+        data.clicks is number && data.clicks >= 0 &&
+        data.attributedBookings is number && data.attributedBookings >= 0 &&
+        isSafeImageString(data.desktopPoster) &&
+        isSafeImageString(data.mobilePoster) &&
+        data.headline is string && data.headline.size() >= 1 && data.headline.size() <= 160 &&
+        data.subcopy is string && data.subcopy.size() >= 1 && data.subcopy.size() <= 300;
+    }
+
+    function isValidGallery(data) {
+      return data.keys().hasAll(['id', 'img', 'title', 'category', 'publicVisible']) &&
+        data.keys().hasOnly(['id', 'img', 'title', 'category', 'publicVisible', 'createdAt']) &&
+        isValidId(data.id) &&
+        isSafeImageString(data.img) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 80 &&
+        data.publicVisible is bool &&
+        (!('createdAt' in data) || data.createdAt is number);
+    }
+
+    // 4. Connection Validation Document
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+
+    // 5. Admins RBAC Registry
+    match /admins/{uid} {
+      allow get: if isSignedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if isAdmin();
+    }
+
+    // 6. Storefront Catalog & Config (Zero PII)
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId) && (existing().enabled == true || isAdmin());
+      allow list: if existing().enabled == true || isAdmin();
+      allow create: if isAdmin() && isValidId(serviceId) && isValidService(incoming()) && incoming().id == serviceId;
+      allow update: if isAdmin() && isValidId(serviceId) && isValidService(incoming()) && incoming().id == serviceId;
+      allow delete: if isAdmin() && isValidId(serviceId);
+    }
+
+    match /packages/{packageId} {
+      allow get: if isValidId(packageId) && (existing().status in ['Active', 'Upcoming', 'Sold Out', 'Expired'] || isAdmin());
+      allow list: if existing().status in ['Active', 'Upcoming', 'Sold Out', 'Expired'] || isAdmin();
+      allow create: if isAdmin() && isValidId(packageId) && isValidPackage(incoming()) && incoming().id == packageId;
+      allow update: if isAdmin() && isValidId(packageId) && isValidPackage(incoming()) && incoming().id == packageId;
+      allow delete: if isAdmin() && isValidId(packageId);
+    }
+
+    match /config/{configId} {
+      allow get: if configId in ['monthlyOffer', 'slotRules', 'heroSlides', 'content', 'settings'] || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(configId) && configId in ['monthlyOffer', 'slotRules', 'heroSlides', 'content', 'settings'];
+      allow delete: if false;
+    }
+
+    match /gallery/{galleryId} {
+      allow get: if isValidId(galleryId) && (existing().publicVisible == true || isAdmin());
+      allow list: if existing().publicVisible == true || isAdmin();
+      allow create: if isAdmin() && isValidId(galleryId) && isValidGallery(incoming()) && incoming().id == galleryId;
+      allow update: if isAdmin() && isValidId(galleryId) && isValidGallery(incoming()) && incoming().id == galleryId;
+      allow delete: if isAdmin() && isValidId(galleryId);
+    }
+
+    match /ads/{adId} {
+      allow get: if isValidId(adId) && (existing().status == 'Active' || isAdmin());
+      allow list: if existing().status == 'Active' || isAdmin();
+      allow create: if isAdmin() && isValidId(adId) && isValidAd(incoming()) && incoming().id == adId;
+      allow update: if isValidId(adId) && isValidAd(incoming()) && (
+        isAdmin() || (
+          existing().status == 'Active' &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['clicks']) &&
+          incoming().clicks == existing().clicks + 1
+        )
+      );
+      allow delete: if isAdmin() && isValidId(adId);
+    }
+
+    // 7. Bookings (Strict PII Isolation — Admin Read Only)
+    match /bookings/{bookingId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(bookingId) &&
+        isValidBooking(incoming()) &&
+        incoming().id == bookingId && (
+          isAdmin() || (
+            incoming().status == 'Pending' &&
+            incoming().paymentStatus == 'Pay at Parlour' &&
+            incoming().createdAt == request.time &&
+            existsAfter(/databases/$(database)/documents/bookedSlots/$(bookingId)) &&
+            existsAfter(/databases/$(database)/documents/bookingReceipts/$(incoming().lookupKey))
+          )
+        );
+      allow update: if isAdmin() &&
+        isValidId(bookingId) &&
+        isValidBooking(incoming()) &&
+        incoming().id == bookingId &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(bookingId);
+    }
+
+    // 8. Anonymized Booked Slots (Zero PII; Updates Restricted to Admin to Prevent Slot-DoS)
+    match /bookedSlots/{bookingId} {
+      allow get: if isValidId(bookingId) && (existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isValidId(bookingId) &&
+        isValidBookedSlot(incoming(), bookingId) && (
+          isAdmin() || (
+            incoming().active == true &&
+            incoming().createdAt == request.time &&
+            existsAfter(/databases/$(database)/documents/bookings/$(bookingId))
+          )
+        );
+      allow update: if isAdmin() &&
+        isValidId(bookingId) &&
+        isValidBookedSlot(incoming(), bookingId) &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(bookingId);
+    }
+
+    // 9. Self-Service Booking Receipts (Composite ID Key, Zero PII, No Public List)
+    match /bookingReceipts/{lookupKey} {
+      allow get: if isValidLookupKey(lookupKey) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidLookupKey(lookupKey) &&
+        isValidReceipt(incoming()) && (
+          isAdmin() || (
+            incoming().status == 'Pending' &&
+            incoming().updatedAt == request.time &&
+            existsAfter(/databases/$(database)/documents/bookings/$(incoming().bookingId))
+          )
+        );
+      allow update: if isValidLookupKey(lookupKey) &&
+        isValidReceipt(incoming()) &&
+        incoming().bookingId == existing().bookingId && (
+          isAdmin() || (
+            existing().status in ['Pending', 'Confirmed'] &&
+            incoming().updatedAt == request.time &&
+            (
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly(['date', 'timeSlot', 'status', 'updatedAt']) &&
+                incoming().status == 'Pending'
+              ) || (
+                incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+                incoming().status == 'Cancelled'
+              )
+            )
+          )
+        );
+      allow delete: if isAdmin() && isValidLookupKey(lookupKey);
+    }
+
+    // 10. Private CRM Customers (Strictly Admin-Only)
+    match /customers/{customerId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin() && isValidId(customerId) && isValidCustomer(incoming()) && incoming().id == customerId;
+      allow update: if isAdmin() && isValidId(customerId) && isValidCustomer(incoming()) && incoming().id == customerId;
+      allow delete: if isAdmin() && isValidId(customerId);
+    }
+  }
+}

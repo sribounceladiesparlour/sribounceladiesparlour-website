@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Advertisement Management — Sri Bounce Ladies Parlour</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="21d4ff21f6108fa6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-plum': '#481A3B',
+        'royal-magenta': '#A51D65',
+        'metallic-gold': '#C9A24D',
+        'rose-gold': '#B76E79',
+        'soft-blush-pink': '#FCE7EF',
+        'luxury-ivory': '#FFFAF5',
+        'dark-text': '#30222D',
+        'festive-crimson': '#9B1B30',
+        'festive-emerald': '#1B5E3A',
+        'success': '#1B6B44',
+        'on-success': '#FFFFFF',
+        'success-container': '#D9F2E4',
+        'on-success-container': '#0B3D24',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0C2',
+        'on-warning-container': '#4D3200',
+        'light-primary': '#481A3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE7EF',
+        'light-on-primary-container': '#481A3B',
+        'light-secondary': '#A51D65',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9E4',
+        'light-on-secondary-container': '#640039',
+        'light-tertiary': '#795905',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD4',
+        'light-on-tertiary-container': '#402D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFAF5',
+        'light-on-background': '#30222D',
+        'light-surface': '#FFFAF5',
+        'light-surface-dim': '#F2E8EC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FDF4F7',
+        'light-surface-container': '#FCE7EF',
+        'light-surface-container-high': '#F5DCE6',
+        'light-surface-container-highest': '#EED0DC',
+        'light-on-surface': '#30222D',
+        'light-surface-variant': '#F0DEE6',
+        'light-on-surface-variant': '#5A4754',
+        'light-outline': '#8B7582',
+        'light-outline-variant': '#DFC8D3',
+        'light-inverse-surface': '#30222D',
+        'light-inverse-on-surface': '#FFFAF5',
+        'light-inverse-primary': '#F6B2DC',
+        'light-shadow': '#481A3B',
+        'light-scrim': '#1D0917',
+        'dark-primary': '#F6B2DC',
+        'dark-on-primary': '#481A3B',
+        'dark-primary-container': '#683658',
+        'dark-on-primary-container': '#FFD8ED',
+        'dark-secondary': '#FFB0CD',
+        'dark-on-secondary': '#640039',
+        'dark-secondary-container': '#8C0053',
+        'dark-on-secondary-container': '#FFD9E4',
+        'dark-tertiary': '#EBC168',
+        'dark-on-tertiary': '#402D00',
+        'dark-tertiary-container': '#5C4300',
+        'dark-on-tertiary-container': '#FFDF9F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B0F17',
+        'dark-on-background': '#F5EAEF',
+        'dark-surface': '#1B0F17',
+        'dark-surface-dim': '#140A11',
+        'dark-surface-bright': '#382431',
+        'dark-surface-container-lowest': '#12090F',
+        'dark-surface-container-low': '#24141F',
+        'dark-surface-container': '#2B1925',
+        'dark-surface-container-high': '#36212F',
+        'dark-surface-container-highest': '#422A3A',
+        'dark-on-surface': '#F5EAEF',
+        'dark-surface-variant': '#4F434A',
+        'dark-on-surface-variant': '#D3C2CA',
+        'dark-outline': '#9C8D94',
+        'dark-outline-variant': '#4F434A',
+        'dark-inverse-surface': '#F5EAEF',
+        'dark-inverse-on-surface': '#30222D',
+        'dark-inverse-primary': '#481A3B',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'decorative': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'decorative-lg': ['26px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'decorative-md': ['20px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-luxury-ivory text-dark-text font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Deep Plum Sidebar -->
+    <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:shrink-0 bg-deep-plum text-light-on-primary border-r border-metallic-gold/30 min-h-screen">
+      <div class="p-gutter-lg border-b border-light-on-primary/10 flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAzmNtAFO8xbYPpxnPKJrpGiUD90e_5jx1lEx5PyBYxzXXegnT8o-6WmokdpyiZfvVWTIkl2AK03auHjMR6A__I9_smDun7BEuzQt6P2zbZ068Ou_3o3qSVQbJhs3ETn3JiZPHrp0KB26j4nFQKEgud07-oSHAi-FO5RsIRIpRo0PP9f3eMWjEYtE-ca3zmHTOGganuh8IRzEHDwLTkJRCPoBFQpOQTqvSx4kkpVeKtESQat-MDBmwS4o4" alt="Sri Bounce Logo" class="h-11 w-11 rounded-full object-cover border border-metallic-gold" data-stitch-original-src="609a0ee180496ffc===../../uploads/whatsapp-image-2026-12-01-at-1-05-56-pm-563175.jpg">
+        <div>
+          <p class="font-headline text-title-md text-light-on-primary leading-tight">Sri Bounce</p>
+          <p class="font-label text-label-sm text-metallic-gold">Admin Portal</p>
+        </div>
+      </div>
+      <nav aria-label="Admin Navigation" class="flex-1 p-gutter-md space-y-1 overflow-y-auto font-label text-label-md">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>Dashboard</a>
+        <a href="../admin-dashboard/AdminDashboard.html#appointments" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>Appointments</a>
+        <a href="../admin-dashboard/AdminDashboard.html#calendar" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>Booking Calendar</a>
+        <a href="../admin-dashboard/AdminDashboard.html#slots" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>Manage Slots</a>
+        <a href="../admin-manage/AdminBusinessManage.html" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">spa</span>Services</a>
+        <a href="../admin-manage/AdminBusinessManage.html#offers" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">local_offer</span>Offers</a>
+        <a href="../admin-manage/AdminBusinessManage.html#packages" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">redeem</span>Packages</a>
+        <a href="AdminAdvertisements.html" class="flex items-center gap-2.5 rounded-md bg-metallic-gold text-deep-plum px-3 py-2 font-semibold"><span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>Advertisements</a>
+        <a href="../admin-manage/AdminBusinessManage.html#customers" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>Customers</a>
+        <a href="../admin-manage/AdminBusinessManage.html#content" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>Gallery</a>
+        <a href="../admin-manage/AdminBusinessManage.html#content" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">web</span>Website Content</a>
+        <a href="../admin-dashboard/AdminDashboard.html#reports" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>Reports</a>
+        <a href="../admin-manage/AdminBusinessManage.html#settings" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>Settings</a>
+      </nav>
+      <div class="p-gutter-md border-t border-light-on-primary/10">
+        <a href="../admin-dashboard/AdminDashboard.html" class="w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-title-lg text-deep-plum">Website Advertisement Management</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant hidden sm:block">Publish banners, festival campaigns &amp; pop-ups without code · Asia/Kolkata</p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;ad-drawer&#39;).showModal()" class="rounded-full bg-royal-magenta px-gutter-md py-2 text-light-on-secondary font-label text-label-md hover:bg-deep-plum">+ Create Advertisement</button>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg space-y-gutter-lg">
+        <!-- 7 KPI Overview Cards -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-gutter-sm">
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-3 shadow-sm"><span class="font-label text-label-sm text-light-on-surface-variant">Total Ads</span><p class="font-headline text-headline-md text-deep-plum tabular-nums">6</p></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-3 shadow-sm"><span class="font-label text-label-sm text-light-on-surface-variant">Active</span><p class="font-headline text-headline-md text-success tabular-nums">3</p></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-3 shadow-sm"><span class="font-label text-label-sm text-light-on-surface-variant">Scheduled</span><p class="font-headline text-headline-md text-warning tabular-nums">2</p></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-3 shadow-sm"><span class="font-label text-label-sm text-light-on-surface-variant">Expired</span><p class="font-headline text-headline-md text-light-outline tabular-nums">1</p></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-3 shadow-sm"><span class="font-label text-label-sm text-light-on-surface-variant">Impressions</span><p class="font-headline text-headline-md text-deep-plum tabular-nums">4,280</p></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-3 shadow-sm"><span class="font-label text-label-sm text-light-on-surface-variant">Clicks</span><p class="font-headline text-headline-md text-royal-magenta tabular-nums">312</p></article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-3 shadow-sm col-span-2 sm:col-span-1"><span class="font-label text-label-sm text-light-on-surface-variant">Attributed Bookings</span><p class="font-headline text-headline-md text-success tabular-nums">29</p></article>
+        </section>
+
+        <!-- Advertisement Management Table -->
+        <section class="overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-4 py-3 font-label text-label-md text-deep-plum">Creative</th>
+                <th class="px-4 py-3 font-label text-label-md text-deep-plum">Advertisement Name</th>
+                <th class="px-4 py-3 font-label text-label-md text-deep-plum">Type</th>
+                <th class="px-4 py-3 font-label text-label-md text-deep-plum">Placement</th>
+                <th class="px-4 py-3 font-label text-label-md text-deep-plum">Schedule</th>
+                <th class="px-4 py-3 font-label text-label-md text-deep-plum">Status</th>
+                <th class="px-4 py-3 font-label text-label-md text-deep-plum">Impr / Clicks</th>
+                <th class="px-4 py-3 font-label text-label-md text-deep-plum">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+              <tr>
+                <td class="px-4 py-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrA0dHXxdK2Hx4e9Xn5QJF6rBksNYWDXdlyw9t_aHaIfKwWXwAeRj5h7I_UKg9lLQ7DdlJPFQUP9jjPQBJnsQD2296S_-A59gchrym-nwwYqelrZQbgrp8bqCi28cfY7bsEYK3oiVN8VmUhN0JtMmA0hW2dHwOXyflOmXnCvEdHNcZ7tAqw-4Rb6g2kLfCWsC2tkSKhVHzudoYTt2-EXxLDaiNcmxqxx83JHsD1a4m8aujnzWf0-0E4bBEA" alt="Monthly Offer Ad" class="h-10 w-16 object-cover rounded-sm border border-light-outline-variant" data-stitch-original-src="9f0feae4e8bc6785===../../uploads/whatsapp-image-2026-12-01-at-2-57-11-pm-646b0d.jpg"></td>
+                <td class="px-4 py-3 font-medium text-deep-plum">Monthly ₹2,000 Special Banner</td>
+                <td class="px-4 py-3">Announcement &amp; Pop-up</td>
+                <td class="px-4 py-3">Homepage / Offers</td>
+                <td class="px-4 py-3 tabular-nums">01 Dec – 01 Dec</td>
+                <td class="px-4 py-3"><span class="rounded-full bg-success-container px-2 py-0.5 text-on-success-container font-label text-label-sm">Active</span></td>
+                <td class="px-4 py-3 tabular-nums">1,840 / 164</td>
+                <td class="px-4 py-3"><button type="button" onclick="document.getElementById(&#39;ad-drawer&#39;).showModal()" class="text-royal-magenta underline font-label text-label-md">Edit / Preview</button></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCl0zcGzMCBUJmL1eOEMKMNMmL6TI7nnEUg2FDzF5lHQwoqwrvlVScxOyzWpU8YYy3SP6gKPdHinb62KuodIAFFoL3b4scHn0MyYRkf9uc_YA10O9n2fJZJw1eIjwAhnKKL1co4I89Wf4DO8gpaJFqzOQwLKoNMSBXltkMpzmDKk-aL7C83Hxs-I5-x0vS_56jhejqJvYb_lwNo1qavHFHMimNz-r69i3FnrrHcPoWZ6RT-Gc4lNkayDNrh" alt="Christmas Packages Ad" class="h-10 w-16 object-cover rounded-sm border border-light-outline-variant" data-stitch-original-src="1a119652adc5c3c2===../../uploads/whatsapp-image-2026-12-01-at-2-56-46-pm-048241.jpg"></td>
+                <td class="px-4 py-3 font-medium text-deep-plum">Christmas Festival Packages</td>
+                <td class="px-4 py-3">Festival Advertisement</td>
+                <td class="px-4 py-3">Homepage Hero Carousel</td>
+                <td class="px-4 py-3 tabular-nums">15 Dec – 31 Dec</td>
+                <td class="px-4 py-3"><span class="rounded-full bg-warning-container px-2 py-0.5 text-on-warning-container font-label text-label-sm">Scheduled</span></td>
+                <td class="px-4 py-3 tabular-nums">0 / 0</td>
+                <td class="px-4 py-3"><button type="button" onclick="document.getElementById(&#39;ad-drawer&#39;).showModal()" class="text-royal-magenta underline font-label text-label-md">Edit / Preview</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <!-- Create / Edit Advertisement Drawer with Desktop & Mobile Preview -->
+    <dialog id="ad-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" class="ml-auto mr-0 my-0 h-full max-h-screen w-full max-w-lg rounded-l-lg bg-light-surface-container-lowest p-0 shadow-2xl backdrop:bg-light-scrim/50">
+      <div class="flex h-full flex-col">
+        <header class="flex items-center justify-between border-b border-light-outline-variant px-gutter-lg py-gutter-md bg-light-surface-container-low">
+          <h2 class="font-headline text-title-lg text-deep-plum">Create / Edit Advertisement</h2>
+          <button type="button" onclick="document.getElementById(&#39;ad-drawer&#39;).close()" class="h-9 w-9 inline-flex items-center justify-center rounded-full text-deep-plum hover:bg-soft-blush-pink"><span class="material-symbols-outlined">close</span></button>
+        </header>
+        <div class="flex-1 overflow-y-auto p-gutter-lg space-y-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div><label class="block font-label text-label-sm text-deep-plum mb-1">Advertisement Name</label><input type="text" value="Christmas Festival Packages" class="w-full rounded-md border-light-outline-variant font-body text-body-sm"></div>
+            <div><label class="block font-label text-label-sm text-deep-plum mb-1">Festival Campaign</label>
+              <select class="w-full rounded-md border-light-outline-variant font-body text-body-sm">
+                <option selected>Christmas</option><option>Monthly Special Offers</option><option>New Year</option><option>Sankranti</option><option>Valentine&#39;s Day</option><option>Women&#39;s Day</option><option>Ugadi</option><option>Wedding Season</option><option>Dasara</option><option>Diwali</option>
+              </select>
+            </div>
+            <div><label class="block font-label text-label-sm text-deep-plum mb-1">Format</label>
+              <select class="w-full rounded-md border-light-outline-variant font-body text-body-sm">
+                <option>Homepage Hero Banner (1920×800)</option><option>Mobile Banner (1080×1350)</option><option>Square Pop-up (1080×1080)</option><option>Announcement Bar</option><option>Promotional Video</option>
+              </select>
+            </div>
+            <div><label class="block font-label text-label-sm text-deep-plum mb-1">CTA Option</label>
+              <select class="w-full rounded-md border-light-outline-variant font-body text-body-sm">
+                <option>Book Now</option><option>Claim Offer</option><option>Explore Packages</option><option>WhatsApp Now</option><option>Follow on Instagram</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Poster Upload Dropzones -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col items-center justify-center rounded-md border-2 border-dashed border-metallic-gold/70 bg-light-surface-container-low p-gutter-md text-center cursor-pointer hover:bg-soft-blush-pink/60 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-royal-magenta text-headline-md mb-1" aria-hidden="true">cloud_upload</span>
+              <span class="font-title text-title-sm text-deep-plum">Desktop Poster</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">1920 × 800 px · JPG/PNG</span>
+              <input type="file" accept="image/*" class="sr-only" onchange="previewUploadedPoster(event)">
+            </label>
+            <label class="flex flex-col items-center justify-center rounded-md border-2 border-dashed border-metallic-gold/70 bg-light-surface-container-low p-gutter-md text-center cursor-pointer hover:bg-soft-blush-pink/60 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-royal-magenta text-headline-md mb-1" aria-hidden="true">smartphone</span>
+              <span class="font-title text-title-sm text-deep-plum">Mobile Poster</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">1080 × 1350 px · JPG/PNG</span>
+              <input type="file" accept="image/*" class="sr-only" onchange="previewUploadedPoster(event)">
+            </label>
+          </div>
+
+          <!-- Responsive Desktop & Mobile Preview -->
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-deep-plum">Responsive Creative Preview</span>
+              <div class="flex gap-1">
+                <button type="button" onclick="setAdPreview(&#39;desktop&#39;)" class="rounded-full bg-deep-plum text-light-on-primary px-2.5 py-0.5 font-label text-label-sm">Desktop 1920×800</button>
+                <button type="button" onclick="setAdPreview(&#39;mobile&#39;)" class="rounded-full border border-deep-plum text-deep-plum px-2.5 py-0.5 font-label text-label-sm">Mobile 1080×1350</button>
+              </div>
+            </div>
+            <div id="ad-preview-box" class="rounded-md overflow-hidden border border-metallic-gold bg-deep-plum text-light-on-primary p-4 text-center">
+              <img id="ad-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCl0zcGzMCBUJmL1eOEMKMNMmL6TI7nnEUg2FDzF5lHQwoqwrvlVScxOyzWpU8YYy3SP6gKPdHinb62KuodIAFFoL3b4scHn0MyYRkf9uc_YA10O9n2fJZJw1eIjwAhnKKL1co4I89Wf4DO8gpaJFqzOQwLKoNMSBXltkMpzmDKk-aL7C83Hxs-I5-x0vS_56jhejqJvYb_lwNo1qavHFHMimNz-r69i3FnrrHcPoWZ6RT-Gc4lNkayDNrh" alt="Poster Preview" class="mx-auto max-h-36 rounded-sm object-contain mb-2" data-stitch-original-src="1a119652adc5c3c2===../../uploads/whatsapp-image-2026-12-01-at-2-56-46-pm-048241.jpg">
+              <p class="font-headline text-title-md">Christmas Festival Beauty Packages</p>
+              <p class="font-body text-body-sm text-soft-blush-pink">Starting from ₹499 · Book Now</p>
+            </div>
+          </div>
+
+          <div class="flex gap-gutter-sm pt-2">
+            <button type="button" onclick="document.getElementById(&#39;ad-drawer&#39;).close()" class="flex-1 rounded-full bg-royal-magenta py-2.5 text-light-on-secondary font-label text-label-md">Publish Now</button>
+            <button type="button" onclick="document.getElementById(&#39;ad-drawer&#39;).close()" class="rounded-full border border-deep-plum px-4 py-2.5 text-deep-plum font-label text-label-md">Schedule</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+  </div>
+
+  <script>
+    function setAdPreview(mode) {
+      const box = document.getElementById('ad-preview-box');
+      box.className = mode === 'mobile'
+        ? 'mx-auto w-48 rounded-md overflow-hidden border border-metallic-gold bg-deep-plum text-light-on-primary p-4 text-center'
+        : 'w-full rounded-md overflow-hidden border border-metallic-gold bg-deep-plum text-light-on-primary p-4 text-center';
+    }
+    function previewUploadedPoster(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      document.getElementById('ad-preview-img').src = URL.createObjectURL(file);
+    }
+  </script>
+
+
+</body></html>

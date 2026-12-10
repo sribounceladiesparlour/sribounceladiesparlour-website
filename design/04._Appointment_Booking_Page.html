@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Booking — Sri Bounce Ladies Parlour</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="21d4ff21f6108fa6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-plum': '#481A3B',
+        'royal-magenta': '#A51D65',
+        'metallic-gold': '#C9A24D',
+        'rose-gold': '#B76E79',
+        'soft-blush-pink': '#FCE7EF',
+        'luxury-ivory': '#FFFAF5',
+        'dark-text': '#30222D',
+        'festive-crimson': '#9B1B30',
+        'festive-emerald': '#1B5E3A',
+        'success': '#1B6B44',
+        'on-success': '#FFFFFF',
+        'success-container': '#D9F2E4',
+        'on-success-container': '#0B3D24',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0C2',
+        'on-warning-container': '#4D3200',
+        'light-primary': '#481A3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE7EF',
+        'light-on-primary-container': '#481A3B',
+        'light-secondary': '#A51D65',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9E4',
+        'light-on-secondary-container': '#640039',
+        'light-tertiary': '#795905',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD4',
+        'light-on-tertiary-container': '#402D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFAF5',
+        'light-on-background': '#30222D',
+        'light-surface': '#FFFAF5',
+        'light-surface-dim': '#F2E8EC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FDF4F7',
+        'light-surface-container': '#FCE7EF',
+        'light-surface-container-high': '#F5DCE6',
+        'light-surface-container-highest': '#EED0DC',
+        'light-on-surface': '#30222D',
+        'light-surface-variant': '#F0DEE6',
+        'light-on-surface-variant': '#5A4754',
+        'light-outline': '#8B7582',
+        'light-outline-variant': '#DFC8D3',
+        'light-inverse-surface': '#30222D',
+        'light-inverse-on-surface': '#FFFAF5',
+        'light-inverse-primary': '#F6B2DC',
+        'light-shadow': '#481A3B',
+        'light-scrim': '#1D0917',
+        'dark-primary': '#F6B2DC',
+        'dark-on-primary': '#481A3B',
+        'dark-primary-container': '#683658',
+        'dark-on-primary-container': '#FFD8ED',
+        'dark-secondary': '#FFB0CD',
+        'dark-on-secondary': '#640039',
+        'dark-secondary-container': '#8C0053',
+        'dark-on-secondary-container': '#FFD9E4',
+        'dark-tertiary': '#EBC168',
+        'dark-on-tertiary': '#402D00',
+        'dark-tertiary-container': '#5C4300',
+        'dark-on-tertiary-container': '#FFDF9F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B0F17',
+        'dark-on-background': '#F5EAEF',
+        'dark-surface': '#1B0F17',
+        'dark-surface-dim': '#140A11',
+        'dark-surface-bright': '#382431',
+        'dark-surface-container-lowest': '#12090F',
+        'dark-surface-container-low': '#24141F',
+        'dark-surface-container': '#2B1925',
+        'dark-surface-container-high': '#36212F',
+        'dark-surface-container-highest': '#422A3A',
+        'dark-on-surface': '#F5EAEF',
+        'dark-surface-variant': '#4F434A',
+        'dark-on-surface-variant': '#D3C2CA',
+        'dark-outline': '#9C8D94',
+        'dark-outline-variant': '#4F434A',
+        'dark-inverse-surface': '#F5EAEF',
+        'dark-inverse-on-surface': '#30222D',
+        'dark-inverse-primary': '#481A3B',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'decorative': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'decorative-lg': ['26px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'decorative-md': ['20px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-luxury-ivory text-dark-text font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface-container-lowest/95 shadow-sm">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAzmNtAFO8xbYPpxnPKJrpGiUD90e_5jx1lEx5PyBYxzXXegnT8o-6WmokdpyiZfvVWTIkl2AK03auHjMR6A__I9_smDun7BEuzQt6P2zbZ068Ou_3o3qSVQbJhs3ETn3JiZPHrp0KB26j4nFQKEgud07-oSHAi-FO5RsIRIpRo0PP9f3eMWjEYtE-ca3zmHTOGganuh8IRzEHDwLTkJRCPoBFQpOQTqvSx4kkpVeKtESQat-MDBmwS4o4" alt="Sri Bounce Logo" class="h-12 w-12 rounded-full object-cover border border-metallic-gold" data-stitch-original-src="609a0ee180496ffc===../../uploads/whatsapp-image-2026-12-01-at-1-05-56-pm-563175.jpg">
+          <div>
+            <span class="block font-headline text-title-md text-deep-plum leading-tight">Sri Bounce</span>
+            <span class="block font-decorative text-label-md text-royal-magenta italic">Ladies Parlour</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;manage-booking-drawer&#39;).showModal()" class="rounded-full border border-deep-plum px-gutter-md py-2 font-label text-label-md text-deep-plum hover:bg-soft-blush-pink">
+            Manage Existing Booking
+          </button>
+          <a href="../beauty-services/BeautyServices.html" class="hidden sm:inline-flex rounded-full bg-soft-blush-pink px-gutter-md py-2 font-label text-label-md text-deep-plum hover:bg-royal-magenta hover:text-light-on-secondary transition-colors duration-state-change">Add More Services</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl space-y-gutter-xl">
+      <div class="text-center">
+        <p class="font-decorative text-decorative-md italic text-royal-magenta">Reserve Your Pampering</p>
+        <h1 class="font-headline text-display-md-mobile md:text-display-md text-deep-plum">Online Appointment Booking</h1>
+      </div>
+
+      <!-- Reusable Multi-Step Stepper -->
+      <nav aria-label="Booking Steps" class="grid grid-cols-5 gap-gutter-xs sm:gap-gutter-sm">
+        <button type="button" onclick="goStep(1)" id="step-btn-1" class="step-pill rounded-md border border-royal-magenta bg-royal-magenta text-light-on-secondary p-2.5 text-center font-label text-label-sm">1. Services</button>
+        <button type="button" onclick="goStep(2)" id="step-btn-2" class="step-pill rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-deep-plum p-2.5 text-center font-label text-label-sm">2. Date &amp; Time</button>
+        <button type="button" onclick="goStep(3)" id="step-btn-3" class="step-pill rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-deep-plum p-2.5 text-center font-label text-label-sm">3. Details</button>
+        <button type="button" onclick="goStep(4)" id="step-btn-4" class="step-pill rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-deep-plum p-2.5 text-center font-label text-label-sm">4. Review</button>
+        <button type="button" onclick="goStep(5)" id="step-btn-5" class="step-pill rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-deep-plum p-2.5 text-center font-label text-label-sm">5. Result</button>
+      </nav>
+
+      <!-- STEP 1: Services & Shopping Cart -->
+      <section id="step-1" class="step-panel rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm space-y-gutter-lg">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+          <h2 class="font-headline text-headline-md text-deep-plum">Step 1 — Selected Services &amp; Packages</h2>
+          <a href="../beauty-services/BeautyServices.html" class="font-label text-label-md text-royal-magenta underline">Edit Selection</a>
+        </div>
+        <div class="divide-y divide-light-outline-variant">
+          <div class="py-3 flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="font-title text-title-md text-deep-plum">Christmas ₹1,999 Package</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Classic Pedicure, U Cut Haircut, Gold Facial, Eyebrows Threading, Reca Rollen Wax Fullarms · 120 mins</p>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-title text-title-md text-deep-plum tabular-nums">₹1,999</span>
+              <button type="button" aria-label="Remove item" class="text-light-error hover:underline font-label text-label-sm">Remove</button>
+            </div>
+          </div>
+          <div class="py-3 flex items-center justify-between gap-gutter-md">
+            <div>
+              <p class="font-title text-title-md text-deep-plum">24K Gold Mummy Facial</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Luxury Mummy Facials · 60 mins</p>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-title text-title-sm text-light-on-surface-variant">Price on Enquiry</span>
+              <button type="button" aria-label="Remove item" class="text-light-error hover:underline font-label text-label-sm">Remove</button>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Total Estimated Duration: <strong class="text-deep-plum tabular-nums">180 mins</strong></p>
+            <p class="font-title text-title-lg text-deep-plum tabular-nums">Confirmed Subtotal: ₹1,999 <span class="font-body text-body-sm text-light-on-surface-variant">(+ Enquiry item)</span></p>
+          </div>
+          <button type="button" onclick="goStep(2)" class="rounded-full bg-royal-magenta px-gutter-xl py-3 text-light-on-secondary font-label text-label-lg hover:bg-deep-plum">Select Date &amp; Time</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Date & Time Selection -->
+      <section id="step-2" class="step-panel hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm space-y-gutter-lg">
+        <h2 class="font-headline text-headline-md text-deep-plum">Step 2 — Date &amp; Time Selection (9:00 AM – 9:00 PM)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+          <div>
+            <label for="booking-date" class="block font-label text-label-md text-deep-plum mb-gutter-xs">Choose Appointment Date</label>
+            <input id="booking-date" type="date" value="2026-12-05" min="2026-12-02" class="w-full rounded-md border-light-outline-variant font-body text-body-md text-dark-text">
+            <div class="flex flex-wrap gap-gutter-md mt-gutter-md font-label text-label-sm text-light-on-surface-variant">
+              <span class="flex items-center gap-1"><span class="h-3 w-3 rounded-full bg-light-surface-container-lowest border border-deep-plum"></span>Available</span>
+              <span class="flex items-center gap-1"><span class="h-3 w-3 rounded-full bg-royal-magenta"></span>Selected</span>
+              <span class="flex items-center gap-1"><span class="h-3 w-3 rounded-full bg-light-surface-dim"></span>Booked / Blocked</span>
+            </div>
+          </div>
+          <div class="space-y-gutter-md">
+            <div>
+              <h3 class="font-title text-title-sm text-deep-plum mb-gutter-xs">Morning (9:00 AM – 12:00 PM)</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" class="slot-btn rounded-full border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-deep-plum hover:bg-soft-blush-pink tabular-nums" onclick="selectSlot(this)">09:30 AM</button>
+                <button type="button" disabled class="rounded-full bg-light-surface-dim px-3 py-1.5 font-label text-label-md text-light-outline line-through cursor-not-allowed tabular-nums">10:30 AM (Booked)</button>
+                <button type="button" class="slot-btn rounded-full bg-royal-magenta text-light-on-secondary px-3 py-1.5 font-label text-label-md tabular-nums" onclick="selectSlot(this)">11:00 AM</button>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-deep-plum mb-gutter-xs">Afternoon (12:00 PM – 4:00 PM)</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" class="slot-btn rounded-full border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-deep-plum hover:bg-soft-blush-pink tabular-nums" onclick="selectSlot(this)">01:00 PM</button>
+                <button type="button" class="slot-btn rounded-full border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-deep-plum hover:bg-soft-blush-pink tabular-nums" onclick="selectSlot(this)">02:30 PM</button>
+                <button type="button" disabled class="rounded-full bg-light-surface-dim px-3 py-1.5 font-label text-label-md text-light-outline cursor-not-allowed tabular-nums">03:30 PM (Blocked)</button>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-deep-plum mb-gutter-xs">Evening (4:00 PM – 9:00 PM)</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" class="slot-btn rounded-full border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-deep-plum hover:bg-soft-blush-pink tabular-nums" onclick="selectSlot(this)">05:00 PM</button>
+                <button type="button" class="slot-btn rounded-full border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-deep-plum hover:bg-soft-blush-pink tabular-nums" onclick="selectSlot(this)">06:30 PM</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between pt-gutter-md border-t border-light-outline-variant">
+          <button type="button" onclick="goStep(1)" class="rounded-full border border-deep-plum px-gutter-lg py-2.5 text-deep-plum font-label text-label-lg">Back</button>
+          <button type="button" onclick="goStep(3)" class="rounded-full bg-royal-magenta px-gutter-xl py-2.5 text-light-on-secondary font-label text-label-lg hover:bg-deep-plum">Continue to Details</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Customer Information -->
+      <section id="step-3" class="step-panel hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm space-y-gutter-lg">
+        <h2 class="font-headline text-headline-md text-deep-plum">Step 3 — Customer Information (Guest Booking)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="cust-name" class="block font-label text-label-md text-deep-plum mb-1">Full Name *</label>
+            <input id="cust-name" type="text" value="Ananya Reddy" required class="w-full rounded-md border-light-outline-variant font-body text-body-md">
+          </div>
+          <div>
+            <label for="cust-mobile" class="block font-label text-label-md text-deep-plum mb-1">Indian Mobile Number *</label>
+            <input id="cust-mobile" type="tel" pattern="[6-9][0-9]{9}" value="9876543210" required class="w-full rounded-md border-light-outline-variant font-body text-body-md tabular-nums">
+          </div>
+          <div>
+            <label for="cust-email" class="block font-label text-label-md text-deep-plum mb-1">Email Address (Optional)</label>
+            <input id="cust-email" type="email" placeholder="ananya@example.com" class="w-full rounded-md border-light-outline-variant font-body text-body-md">
+          </div>
+          <div>
+            <label for="cust-notes" class="block font-label text-label-md text-deep-plum mb-1">Special Instructions (Optional)</label>
+            <input id="cust-notes" type="text" placeholder="Sensitive skin preference, bridal trial note..." class="w-full rounded-md border-light-outline-variant font-body text-body-md">
+          </div>
+        </div>
+        <label class="flex items-start gap-2 font-body text-body-sm text-light-on-surface-variant">
+          <input type="checkbox" checked class="mt-1 rounded border-light-outline-variant text-royal-magenta focus:ring-royal-magenta">
+          <span>I acknowledge the Sri Bounce Ladies Parlour Privacy &amp; Booking Policy. Payment is Pay at Parlour, subject to business confirmation.</span>
+        </label>
+        <div class="flex justify-between pt-gutter-md border-t border-light-outline-variant">
+          <button type="button" onclick="goStep(2)" class="rounded-full border border-deep-plum px-gutter-lg py-2.5 text-deep-plum font-label text-label-lg">Back</button>
+          <button type="button" onclick="goStep(4)" class="rounded-full bg-royal-magenta px-gutter-xl py-2.5 text-light-on-secondary font-label text-label-lg hover:bg-deep-plum">Review Booking</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: Review & Submit -->
+      <section id="step-4" class="step-panel hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm space-y-gutter-lg">
+        <h2 class="font-headline text-headline-md text-deep-plum">Step 4 — Review &amp; Submit</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="rounded-md bg-light-surface-container-low p-gutter-md space-y-2">
+            <h3 class="font-title text-title-md text-deep-plum">Appointment Summary</h3>
+            <p class="font-body text-body-sm"><strong>Customer:</strong> Ananya Reddy (+91 9876543210)</p>
+            <p class="font-body text-body-sm"><strong>Date &amp; Time:</strong> 05 Dec 2026 at 11:00 AM (IST)</p>
+            <p class="font-body text-body-sm"><strong>Estimated Duration:</strong> 180 mins</p>
+            <p class="font-body text-body-sm"><strong>Payment Method:</strong> Pay at Parlour (subject to confirmation)</p>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-md space-y-2">
+            <h3 class="font-title text-title-md text-deep-plum">Price Breakdown</h3>
+            <div class="flex justify-between font-body text-body-sm"><span>Christmas ₹1,999 Package</span><span class="tabular-nums">₹1,999</span></div>
+            <div class="flex justify-between font-body text-body-sm"><span>24K Gold Mummy Facial</span><span>Price on Enquiry</span></div>
+            <div class="flex justify-between font-title text-title-md text-royal-magenta pt-2 border-t border-light-outline-variant"><span>Final Confirmed Amount</span><span class="tabular-nums">₹1,999</span></div>
+          </div>
+        </div>
+        <div class="flex justify-between pt-gutter-md border-t border-light-outline-variant">
+          <button type="button" onclick="goStep(3)" class="rounded-full border border-deep-plum px-gutter-lg py-2.5 text-deep-plum font-label text-label-lg">Back</button>
+          <button type="button" onclick="goStep(5)" class="rounded-full bg-royal-magenta px-gutter-xl py-3 text-light-on-secondary font-label text-label-lg hover:bg-deep-plum">Submit Appointment</button>
+        </div>
+      </section>
+
+      <!-- STEP 5: Booking Result -->
+      <section id="step-5" class="step-panel hidden rounded-xl border-2 border-metallic-gold bg-light-surface-container-lowest p-gutter-lg shadow-sm space-y-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+          <div>
+            <span id="result-badge" class="inline-flex items-center rounded-full bg-warning-container px-gutter-md py-1 font-label text-label-md text-on-warning-container">Pending Confirmation</span>
+            <h2 id="result-heading" class="font-headline text-headline-lg text-deep-plum mt-2">Booking Request Received</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="result-state-sim" class="font-label text-label-sm text-light-on-surface-variant">State Preview:</label>
+            <select id="result-state-sim" onchange="updateResultState(this.value)" class="rounded-full border-light-outline-variant font-label text-label-sm py-1 px-3">
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="unavailable">Unavailable Slot</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md font-body text-body-md">
+          <p><strong>Booking ID:</strong> <span class="tabular-nums text-deep-plum font-semibold">SB-2026-104</span></p>
+          <p><strong>Customer:</strong> Ananya Reddy</p>
+          <p><strong>Services:</strong> Christmas ₹1,999 Package, 24K Gold Mummy Facial</p>
+          <p><strong>Date &amp; Time:</strong> 05 Dec 2026 · 11:00 AM (IST)</p>
+          <p><strong>Total Amount:</strong> <span class="tabular-nums font-semibold">₹1,999</span> (+ Enquiry item)</p>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-low p-gutter-md font-body text-body-sm text-light-on-surface-variant">
+          Click below to open WhatsApp with your pre-filled booking summary. Please press <strong>Send</strong> in WhatsApp to deliver your message to Sri Bounce Ladies Parlour.
+        </div>
+
+        <div class="flex flex-wrap gap-gutter-sm">
+          <a href="https://wa.me/917893006771?text=Booking%20ID%3A%20SB-2026-104%0AName%3A%20Ananya%20Reddy%0AServices%3A%20Christmas%20%E2%82%B91%2C999%20Package%0ADate%3A%2005%20Dec%202026%20at%2011%3A00%20AM%0AAmount%3A%20%E2%82%B91%2C999%0AStatus%3A%20Pending" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full bg-success px-gutter-lg py-2.5 text-on-success font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            Send via WhatsApp
+          </a>
+          <a href="tel:+917893006771" class="inline-flex items-center gap-1.5 rounded-full border border-deep-plum px-gutter-lg py-2.5 text-deep-plum font-label text-label-lg">Call Parlour</a>
+          <button type="button" id="add-cal-btn" class="hidden inline-flex items-center gap-1.5 rounded-full bg-deep-plum px-gutter-lg py-2.5 text-light-on-primary font-label text-label-lg">Add to Calendar</button>
+          <button type="button" onclick="document.getElementById(&#39;manage-booking-drawer&#39;).showModal()" class="inline-flex items-center gap-1.5 rounded-full border border-metallic-gold px-gutter-lg py-2.5 text-deep-plum font-label text-label-lg">Manage Booking</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Official Footer -->
+    <footer class="bg-deep-plum text-light-on-primary border-t border-metallic-gold/40">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-10 grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-center">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAzmNtAFO8xbYPpxnPKJrpGiUD90e_5jx1lEx5PyBYxzXXegnT8o-6WmokdpyiZfvVWTIkl2AK03auHjMR6A__I9_smDun7BEuzQt6P2zbZ068Ou_3o3qSVQbJhs3ETn3JiZPHrp0KB26j4nFQKEgud07-oSHAi-FO5RsIRIpRo0PP9f3eMWjEYtE-ca3zmHTOGganuh8IRzEHDwLTkJRCPoBFQpOQTqvSx4kkpVeKtESQat-MDBmwS4o4" alt="Sri Bounce Logo" class="h-11 w-11 rounded-full object-cover border border-metallic-gold" data-stitch-original-src="609a0ee180496ffc===../../uploads/whatsapp-image-2026-12-01-at-1-05-56-pm-563175.jpg">
+          <div>
+            <p class="font-headline text-title-md text-light-on-primary">Sri Bounce Ladies Parlour</p>
+            <p class="font-body text-body-sm text-soft-blush-pink">Bachupally, Hyderabad · 7893006771</p>
+          </div>
+        </div>
+        <div class="text-center font-body text-body-sm text-soft-blush-pink">
+          9:00 AM – 9:00 PM (IST) · Pay at Parlour
+        </div>
+        <div class="flex md:justify-end gap-gutter-md font-label text-label-md text-metallic-gold">
+          <a href="../landing-page/LandingPage.html" class="hover:text-light-on-primary">Home</a>
+          <a href="../beauty-services/BeautyServices.html" class="hover:text-light-on-primary">Services</a>
+          <a href="../offers-packages/OffersPackages.html" class="hover:text-light-on-primary">Offers</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Manage Booking Drawer -->
+    <dialog id="manage-booking-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" class="ml-auto mr-0 my-0 h-full max-h-screen w-full max-w-md rounded-l-lg bg-light-surface-container-lowest p-0 shadow-2xl backdrop:bg-light-scrim/50">
+      <div class="flex h-full flex-col">
+        <header class="flex items-center justify-between border-b border-light-outline-variant px-gutter-lg py-gutter-md bg-light-surface-container-low">
+          <h2 class="font-headline text-title-lg text-deep-plum">Manage Booking</h2>
+          <button type="button" onclick="document.getElementById(&#39;manage-booking-drawer&#39;).close()" aria-label="Close drawer" class="h-9 w-9 inline-flex items-center justify-center rounded-full text-deep-plum hover:bg-soft-blush-pink">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </header>
+        <div class="flex-1 overflow-y-auto p-gutter-lg space-y-gutter-md">
+          <div>
+            <label for="lookup-id" class="block font-label text-label-md text-deep-plum mb-1">Booking ID</label>
+            <input id="lookup-id" type="text" value="SB-2026-104" class="w-full rounded-md border-light-outline-variant font-body text-body-md">
+          </div>
+          <div>
+            <label for="lookup-phone" class="block font-label text-label-md text-deep-plum mb-1">Registered Mobile Number</label>
+            <input id="lookup-phone" type="tel" value="9876543210" class="w-full rounded-md border-light-outline-variant font-body text-body-md tabular-nums">
+          </div>
+          <div class="flex flex-col gap-gutter-sm pt-2">
+            <button type="button" class="w-full rounded-full bg-deep-plum py-2.5 text-light-on-primary font-label text-label-lg">Look Up Booking</button>
+            <button type="button" class="w-full rounded-full border border-royal-magenta py-2.5 text-royal-magenta font-label text-label-lg">Request Reschedule</button>
+            <button type="button" class="w-full rounded-full border border-light-error py-2.5 text-light-error font-label text-label-lg">Request Cancellation</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+  </div>
+
+  <script>
+    function goStep(step) {
+      document.querySelectorAll('.step-panel').forEach((p, idx) => p.classList.toggle('hidden', idx + 1 !== step));
+      document.querySelectorAll('.step-pill').forEach((b, idx) => {
+        b.className = idx + 1 === step
+          ? 'step-pill rounded-md border border-royal-magenta bg-royal-magenta text-light-on-secondary p-2.5 text-center font-label text-label-sm'
+          : 'step-pill rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-deep-plum p-2.5 text-center font-label text-label-sm';
+      });
+    }
+    function selectSlot(btn) {
+      document.querySelectorAll('.slot-btn').forEach(b => {
+        b.className = 'slot-btn rounded-full border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-deep-plum hover:bg-soft-blush-pink tabular-nums';
+      });
+      btn.className = 'slot-btn rounded-full bg-royal-magenta text-light-on-secondary px-3 py-1.5 font-label text-label-md tabular-nums';
+    }
+    function updateResultState(val) {
+      const badge = document.getElementById('result-badge');
+      const heading = document.getElementById('result-heading');
+      const cal = document.getElementById('add-cal-btn');
+      cal.classList.add('hidden');
+      if (val === 'confirmed') {
+        badge.className = 'inline-flex items-center rounded-full bg-success-container px-gutter-md py-1 font-label text-label-md text-on-success-container';
+        badge.textContent = 'Confirmed';
+        heading.textContent = 'Appointment Confirmed';
+        cal.classList.remove('hidden');
+      } else if (val === 'pending') {
+        badge.className = 'inline-flex items-center rounded-full bg-warning-container px-gutter-md py-1 font-label text-label-md text-on-warning-container';
+        badge.textContent = 'Pending Confirmation';
+        heading.textContent = 'Booking Request Received';
+      } else if (val === 'unavailable') {
+        badge.className = 'inline-flex items-center rounded-full bg-light-error-container px-gutter-md py-1 font-label text-label-md text-light-on-error-container';
+        badge.textContent = 'Slot Unavailable';
+        heading.textContent = 'Selected Slot No Longer Available';
+      } else {
+        badge.className = 'inline-flex items-center rounded-full bg-light-error-container px-gutter-md py-1 font-label text-label-md text-light-on-error-container';
+        badge.textContent = 'Submission Failed';
+        heading.textContent = 'Could Not Submit Booking';
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Sri Bounce Ladies Parlour",
+  "description": "Luxury beauty salon, festive packages, online appointment booking, and salon administration portal for Sri Bounce Ladies Parlour in Bachupally, Hyderabad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

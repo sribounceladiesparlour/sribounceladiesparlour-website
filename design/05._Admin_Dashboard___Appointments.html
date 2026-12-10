@@ -1,0 +1,521 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard &amp; Appointments — Sri Bounce Ladies Parlour</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="21d4ff21f6108fa6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-plum': '#481A3B',
+        'royal-magenta': '#A51D65',
+        'metallic-gold': '#C9A24D',
+        'rose-gold': '#B76E79',
+        'soft-blush-pink': '#FCE7EF',
+        'luxury-ivory': '#FFFAF5',
+        'dark-text': '#30222D',
+        'festive-crimson': '#9B1B30',
+        'festive-emerald': '#1B5E3A',
+        'success': '#1B6B44',
+        'on-success': '#FFFFFF',
+        'success-container': '#D9F2E4',
+        'on-success-container': '#0B3D24',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0C2',
+        'on-warning-container': '#4D3200',
+        'light-primary': '#481A3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE7EF',
+        'light-on-primary-container': '#481A3B',
+        'light-secondary': '#A51D65',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9E4',
+        'light-on-secondary-container': '#640039',
+        'light-tertiary': '#795905',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD4',
+        'light-on-tertiary-container': '#402D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFAF5',
+        'light-on-background': '#30222D',
+        'light-surface': '#FFFAF5',
+        'light-surface-dim': '#F2E8EC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FDF4F7',
+        'light-surface-container': '#FCE7EF',
+        'light-surface-container-high': '#F5DCE6',
+        'light-surface-container-highest': '#EED0DC',
+        'light-on-surface': '#30222D',
+        'light-surface-variant': '#F0DEE6',
+        'light-on-surface-variant': '#5A4754',
+        'light-outline': '#8B7582',
+        'light-outline-variant': '#DFC8D3',
+        'light-inverse-surface': '#30222D',
+        'light-inverse-on-surface': '#FFFAF5',
+        'light-inverse-primary': '#F6B2DC',
+        'light-shadow': '#481A3B',
+        'light-scrim': '#1D0917',
+        'dark-primary': '#F6B2DC',
+        'dark-on-primary': '#481A3B',
+        'dark-primary-container': '#683658',
+        'dark-on-primary-container': '#FFD8ED',
+        'dark-secondary': '#FFB0CD',
+        'dark-on-secondary': '#640039',
+        'dark-secondary-container': '#8C0053',
+        'dark-on-secondary-container': '#FFD9E4',
+        'dark-tertiary': '#EBC168',
+        'dark-on-tertiary': '#402D00',
+        'dark-tertiary-container': '#5C4300',
+        'dark-on-tertiary-container': '#FFDF9F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B0F17',
+        'dark-on-background': '#F5EAEF',
+        'dark-surface': '#1B0F17',
+        'dark-surface-dim': '#140A11',
+        'dark-surface-bright': '#382431',
+        'dark-surface-container-lowest': '#12090F',
+        'dark-surface-container-low': '#24141F',
+        'dark-surface-container': '#2B1925',
+        'dark-surface-container-high': '#36212F',
+        'dark-surface-container-highest': '#422A3A',
+        'dark-on-surface': '#F5EAEF',
+        'dark-surface-variant': '#4F434A',
+        'dark-on-surface-variant': '#D3C2CA',
+        'dark-outline': '#9C8D94',
+        'dark-outline-variant': '#4F434A',
+        'dark-inverse-surface': '#F5EAEF',
+        'dark-inverse-on-surface': '#30222D',
+        'dark-inverse-primary': '#481A3B',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'decorative': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'decorative-lg': ['26px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'decorative-md': ['20px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-luxury-ivory text-dark-text font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Deep Plum Sidebar (Desktop) -->
+    <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:shrink-0 bg-deep-plum text-light-on-primary border-r border-metallic-gold/30 min-h-screen">
+      <div class="p-gutter-lg border-b border-light-on-primary/10 flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAzmNtAFO8xbYPpxnPKJrpGiUD90e_5jx1lEx5PyBYxzXXegnT8o-6WmokdpyiZfvVWTIkl2AK03auHjMR6A__I9_smDun7BEuzQt6P2zbZ068Ou_3o3qSVQbJhs3ETn3JiZPHrp0KB26j4nFQKEgud07-oSHAi-FO5RsIRIpRo0PP9f3eMWjEYtE-ca3zmHTOGganuh8IRzEHDwLTkJRCPoBFQpOQTqvSx4kkpVeKtESQat-MDBmwS4o4" alt="Sri Bounce Logo" class="h-11 w-11 rounded-full object-cover border border-metallic-gold" data-stitch-original-src="609a0ee180496ffc===../../uploads/whatsapp-image-2026-12-01-at-1-05-56-pm-563175.jpg">
+        <div>
+          <p class="font-headline text-title-md text-light-on-primary leading-tight">Sri Bounce</p>
+          <p class="font-label text-label-sm text-metallic-gold">Admin Portal</p>
+        </div>
+      </div>
+      <nav aria-label="Admin Navigation" class="flex-1 p-gutter-md space-y-1 overflow-y-auto font-label text-label-md">
+        <a href="AdminDashboard.html" class="flex items-center gap-2.5 rounded-md bg-metallic-gold text-deep-plum px-3 py-2 font-semibold"><span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>Dashboard</a>
+        <button type="button" onclick="switchAdminTab(&#39;appointments&#39;)" class="w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>Appointments</button>
+        <button type="button" onclick="switchAdminTab(&#39;calendar&#39;)" class="w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>Booking Calendar</button>
+        <button type="button" onclick="switchAdminTab(&#39;slots&#39;)" class="w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>Manage Slots</button>
+        <a href="../admin-manage/AdminBusinessManage.html" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">spa</span>Services</a>
+        <a href="../admin-manage/AdminBusinessManage.html#offers" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">local_offer</span>Offers</a>
+        <a href="../admin-manage/AdminBusinessManage.html#packages" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">redeem</span>Packages</a>
+        <a href="../admin-advertisements/AdminAdvertisements.html" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>Advertisements</a>
+        <a href="../admin-manage/AdminBusinessManage.html#customers" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>Customers</a>
+        <a href="../admin-manage/AdminBusinessManage.html#content" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>Gallery</a>
+        <a href="../admin-manage/AdminBusinessManage.html#content" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">web</span>Website Content</a>
+        <button type="button" onclick="switchAdminTab(&#39;reports&#39;)" class="w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>Reports</button>
+        <a href="../admin-manage/AdminBusinessManage.html#settings" class="flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10"><span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>Settings</a>
+      </nav>
+      <div class="p-gutter-md border-t border-light-on-primary/10">
+        <button type="button" onclick="document.getElementById(&#39;admin-login-modal&#39;).showModal()" class="w-full flex items-center gap-2.5 rounded-md px-3 py-2 text-soft-blush-pink hover:bg-light-on-primary/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>Logout / Login Preview
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-16 border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;admin-mobile-nav&#39;).showModal()" aria-label="Open sidebar" class="lg:hidden h-9 w-9 inline-flex items-center justify-center rounded-md border border-light-outline-variant text-deep-plum">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <h1 class="font-headline text-title-lg text-deep-plum">Dashboard &amp; Appointment Management</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant hidden sm:block">Owner: K. Gayathri Devi · Asia/Kolkata · Illustrative operational data</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;booking-drawer&#39;).showModal()" class="rounded-full bg-royal-magenta px-gutter-md py-2 text-light-on-secondary font-label text-label-md hover:bg-deep-plum">+ Manual Appointment</button>
+          <a href="../landing-page/LandingPage.html" class="hidden sm:inline-flex rounded-full border border-deep-plum px-gutter-md py-2 text-deep-plum font-label text-label-md hover:bg-soft-blush-pink">View Live Site</a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg space-y-gutter-lg">
+        <!-- 9 KPI Cards -->
+        <section aria-label="Key Performance Indicators" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Today&#39;s Appointments</span>
+            <p class="font-headline text-headline-md text-deep-plum tabular-nums mt-1">12</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Pending Bookings</span>
+            <p class="font-headline text-headline-md text-warning tabular-nums mt-1">4</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Confirmed Bookings</span>
+            <p class="font-headline text-headline-md text-success tabular-nums mt-1">8</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Completed Appointments</span>
+            <p class="font-headline text-headline-md text-deep-plum tabular-nums mt-1">64</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Total Customers</span>
+            <p class="font-headline text-headline-md text-deep-plum tabular-nums mt-1">148</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Active Offers</span>
+            <p class="font-headline text-headline-md text-royal-magenta tabular-nums mt-1">2</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Active Advertisements</span>
+            <p class="font-headline text-headline-md text-royal-magenta tabular-nums mt-1">3</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Today&#39;s Recorded Revenue</span>
+            <p class="font-headline text-headline-md text-success tabular-nums mt-1">₹8,496</p>
+          </article>
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm col-span-2 sm:col-span-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Monthly Recorded Revenue</span>
+            <p class="font-headline text-headline-md text-deep-plum tabular-nums mt-1">₹74,950</p>
+          </article>
+        </section>
+
+        <!-- Compact Appointment Trends & Revenue Overview -->
+        <section aria-label="Trends and Quick Actions" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+          <div class="lg:col-span-8 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm">
+            <div class="flex items-center justify-between mb-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-sm text-deep-plum">Weekly Appointment &amp; Revenue Trend</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Illustrative recorded payments (Mon – Sun)</p>
+              </div>
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-sm text-on-success-container">+18% vs last week</span>
+            </div>
+            <div class="grid grid-cols-7 gap-2 items-end h-24 pt-2">
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full max-w-8 rounded-t-sm bg-soft-blush-pink h-10"></div><span class="font-label text-label-sm text-light-on-surface-variant">Mon</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full max-w-8 rounded-t-sm bg-soft-blush-pink h-12"></div><span class="font-label text-label-sm text-light-on-surface-variant">Tue</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full max-w-8 rounded-t-sm bg-royal-magenta/60 h-14"></div><span class="font-label text-label-sm text-light-on-surface-variant">Wed</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full max-w-8 rounded-t-sm bg-royal-magenta/75 h-16"></div><span class="font-label text-label-sm text-light-on-surface-variant">Thu</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full max-w-8 rounded-t-sm bg-royal-magenta h-20"></div><span class="font-label text-label-sm text-light-on-surface-variant">Fri</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full max-w-8 rounded-t-sm bg-deep-plum h-full"></div><span class="font-label text-label-sm text-deep-plum font-semibold">Sat</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full max-w-8 rounded-t-sm bg-metallic-gold h-20"></div><span class="font-label text-label-sm text-light-on-surface-variant">Sun</span></div>
+            </div>
+          </div>
+          <div class="lg:col-span-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm flex flex-col justify-between">
+            <div>
+              <h2 class="font-title text-title-sm text-deep-plum">Quick Actions</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Common daily front-desk tasks</p>
+            </div>
+            <div class="grid grid-cols-1 gap-2 mt-gutter-sm">
+              <button type="button" onclick="document.getElementById(&#39;booking-drawer&#39;).showModal()" class="w-full rounded-full bg-deep-plum py-2 text-light-on-primary font-label text-label-md hover:bg-royal-magenta">+ Add Walk-in / Phone Booking</button>
+              <button type="button" onclick="switchAdminTab(&#39;slots&#39;)" class="w-full rounded-full border border-deep-plum py-2 text-deep-plum font-label text-label-md hover:bg-soft-blush-pink">Block Holiday / Break Slot</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Internal Tabs -->
+        <div class="flex flex-wrap gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm" role="tablist">
+          <button type="button" onclick="switchAdminTab(&#39;appointments&#39;)" id="tab-btn-appointments" class="admin-tab rounded-full bg-deep-plum text-light-on-primary px-gutter-md py-2 font-label text-label-md">Appointments</button>
+          <button type="button" onclick="switchAdminTab(&#39;calendar&#39;)" id="tab-btn-calendar" class="admin-tab rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-deep-plum px-gutter-md py-2 font-label text-label-md">Booking Calendar</button>
+          <button type="button" onclick="switchAdminTab(&#39;slots&#39;)" id="tab-btn-slots" class="admin-tab rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-deep-plum px-gutter-md py-2 font-label text-label-md">Slot Management</button>
+          <button type="button" onclick="switchAdminTab(&#39;reports&#39;)" id="tab-btn-reports" class="admin-tab rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-deep-plum px-gutter-md py-2 font-label text-label-md">Reports &amp; Trends</button>
+        </div>
+
+        <!-- Tab 1: Appointments Table -->
+        <section id="panel-appointments" class="admin-panel space-y-gutter-md">
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-plum">Booking ID</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-plum">Customer</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-plum">Mobile</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-plum">Services</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-plum">Date &amp; Time</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-plum">Amount</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-plum">Payment</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-plum">Status</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-deep-plum">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-4 py-3 font-medium text-deep-plum tabular-nums whitespace-nowrap">SB-2026-104</td>
+                  <td class="px-4 py-3">Ananya Reddy</td>
+                  <td class="px-4 py-3 tabular-nums">9876543210</td>
+                  <td class="px-4 py-3">Christmas ₹1,999 Package</td>
+                  <td class="px-4 py-3 tabular-nums whitespace-nowrap">05 Dec · 11:00 AM</td>
+                  <td class="px-4 py-3 font-medium tabular-nums">₹1,999</td>
+                  <td class="px-4 py-3"><span class="whitespace-nowrap rounded-full bg-warning-container px-2.5 py-0.5 text-on-warning-container font-label text-label-sm">Pay at Parlour</span></td>
+                  <td class="px-4 py-3"><span class="whitespace-nowrap rounded-full bg-warning-container px-2.5 py-0.5 text-on-warning-container font-label text-label-sm">Pending</span></td>
+                  <td class="px-4 py-3 flex items-center gap-2">
+                    <button type="button" onclick="document.getElementById(&#39;booking-drawer&#39;).showModal()" class="text-royal-magenta font-label text-label-md underline">Manage</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-4 py-3 font-medium text-deep-plum tabular-nums whitespace-nowrap">SB-2026-103</td>
+                  <td class="px-4 py-3">Divya Sharma</td>
+                  <td class="px-4 py-3 tabular-nums">9848012345</td>
+                  <td class="px-4 py-3">Monthly Special Offer</td>
+                  <td class="px-4 py-3 tabular-nums whitespace-nowrap">01 Dec · 02:30 PM</td>
+                  <td class="px-4 py-3 font-medium tabular-nums">₹2,000</td>
+                  <td class="px-4 py-3"><span class="whitespace-nowrap rounded-full bg-success-container px-2.5 py-0.5 text-on-success-container font-label text-label-sm">Paid</span></td>
+                  <td class="px-4 py-3"><span class="whitespace-nowrap rounded-full bg-success-container px-2.5 py-0.5 text-on-success-container font-label text-label-sm">Confirmed</span></td>
+                  <td class="px-4 py-3">
+                    <button type="button" onclick="document.getElementById(&#39;booking-drawer&#39;).showModal()" class="text-royal-magenta font-label text-label-md underline">Manage</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Tab 2: Booking Calendar -->
+        <section id="panel-calendar" class="admin-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg space-y-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-deep-plum">Booking Calendar (December 2026)</h2>
+            <div class="flex gap-1">
+              <button type="button" class="rounded-full bg-deep-plum text-light-on-primary px-3 py-1 font-label text-label-sm">Daily</button>
+              <button type="button" class="rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm text-deep-plum">Weekly</button>
+              <button type="button" class="rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm text-deep-plum">Monthly</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="rounded-md bg-success-container/50 border border-success/30 p-gutter-md">
+              <p class="font-label text-label-sm text-on-success-container tabular-nums">10:00 AM – 12:00 PM</p>
+              <p class="font-title text-title-sm text-deep-plum">Ananya Reddy · Christmas ₹1,999 Package</p>
+            </div>
+            <div class="rounded-md bg-soft-blush-pink border border-royal-magenta/30 p-gutter-md">
+              <p class="font-label text-label-sm text-royal-magenta tabular-nums">02:30 PM – 03:30 PM</p>
+              <p class="font-title text-title-sm text-deep-plum">Divya Sharma · Monthly Special ₹2,000</p>
+            </div>
+            <div class="rounded-md bg-light-surface-dim border border-light-outline-variant p-gutter-md">
+              <p class="font-label text-label-sm text-light-on-surface-variant tabular-nums">03:30 PM – 04:00 PM</p>
+              <p class="font-title text-title-sm text-light-on-surface-variant">Blocked Break Slot</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Slot Management -->
+        <section id="panel-slots" class="admin-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg space-y-gutter-md">
+          <h2 class="font-headline text-headline-md text-deep-plum">Slot &amp; Capacity Management</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div>
+              <label class="block font-label text-label-md text-deep-plum mb-1">Opening &amp; Closing Hours</label>
+              <input type="text" value="9:00 AM – 9:00 PM" class="w-full rounded-md border-light-outline-variant font-body text-body-md">
+            </div>
+            <div>
+              <label class="block font-label text-label-md text-deep-plum mb-1">Slot Interval (Minutes)</label>
+              <select class="w-full rounded-md border-light-outline-variant font-body text-body-md">
+                <option selected>30 minutes</option>
+                <option>15 minutes</option>
+                <option>60 minutes</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-label text-label-md text-deep-plum mb-1">Weekly Holiday</label>
+              <select class="w-full rounded-md border-light-outline-variant font-body text-body-md">
+                <option selected>None (Open All 7 Days)</option>
+                <option>Tuesday</option>
+                <option>Monday</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-label text-label-md text-deep-plum mb-1">Booking Capacity per Slot</label>
+              <input type="number" value="2" class="w-full rounded-md border-light-outline-variant font-body text-body-md tabular-nums">
+            </div>
+            <div>
+              <label class="block font-label text-label-md text-deep-plum mb-1">Break Timings</label>
+              <input type="text" value="01:30 PM – 02:00 PM" class="w-full rounded-md border-light-outline-variant font-body text-body-md">
+            </div>
+            <div>
+              <label class="block font-label text-label-md text-deep-plum mb-1">Block Specific Date</label>
+              <input type="date" class="w-full rounded-md border-light-outline-variant font-body text-body-md">
+            </div>
+          </div>
+          <button type="button" class="rounded-full bg-royal-magenta px-gutter-lg py-2.5 text-light-on-secondary font-label text-label-md">Save Slot Rules</button>
+        </section>
+
+        <!-- Tab 4: Reports -->
+        <section id="panel-reports" class="admin-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg space-y-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-deep-plum">Reports &amp; Revenue Analytics</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Calculated from recorded payments only (excludes pending bookings).</p>
+            </div>
+            <button type="button" class="rounded-full bg-deep-plum px-gutter-lg py-2 text-light-on-primary font-label text-label-md">Export CSV Report</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="rounded-md bg-light-surface-container-low p-gutter-md">
+              <p class="font-label text-label-sm text-light-on-surface-variant">Top Service / Package</p>
+              <p class="font-title text-title-md text-deep-plum mt-1">Christmas ₹1,999 Package</p>
+              <p class="font-body text-body-sm text-royal-magenta tabular-nums">18 bookings this month</p>
+            </div>
+            <div class="rounded-md bg-light-surface-container-low p-gutter-md">
+              <p class="font-label text-label-sm text-light-on-surface-variant">Monthly Offer Redemptions</p>
+              <p class="font-title text-title-md text-deep-plum mt-1">5 / 5 Eligible Slots</p>
+              <p class="font-body text-body-sm text-success tabular-nums">₹10,000 recorded</p>
+            </div>
+            <div class="rounded-md bg-light-surface-container-low p-gutter-md">
+              <p class="font-label text-label-sm text-light-on-surface-variant">Repeat Customer Retention</p>
+              <p class="font-title text-title-md text-deep-plum mt-1 tabular-nums">68%</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Illustrative benchmark</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Booking Details / Actions Side Drawer -->
+    <dialog id="booking-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" class="ml-auto mr-0 my-0 h-full max-h-screen w-full max-w-md rounded-l-lg bg-light-surface-container-lowest p-0 shadow-2xl backdrop:bg-light-scrim/50">
+      <div class="flex h-full flex-col">
+        <header class="flex items-center justify-between border-b border-light-outline-variant px-gutter-lg py-gutter-md bg-light-surface-container-low">
+          <h2 class="font-headline text-title-lg text-deep-plum">Booking SB-2026-104</h2>
+          <button type="button" onclick="document.getElementById(&#39;booking-drawer&#39;).close()" aria-label="Close drawer" class="h-9 w-9 inline-flex items-center justify-center rounded-full text-deep-plum hover:bg-soft-blush-pink">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </header>
+        <div class="flex-1 overflow-y-auto p-gutter-lg space-y-gutter-md font-body text-body-md">
+          <p><strong>Customer:</strong> Ananya Reddy (+91 9876543210)</p>
+          <p><strong>Service:</strong> Christmas ₹1,999 Package</p>
+          <p><strong>Date &amp; Time:</strong> 05 Dec 2026 · 11:00 AM</p>
+          <p><strong>Amount:</strong> <span class="tabular-nums font-semibold">₹1,999</span> (Pay at Parlour)</p>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm">
+            <button type="button" class="rounded-full bg-success py-2 text-on-success font-label text-label-md">Accept Booking</button>
+            <button type="button" class="rounded-full bg-light-error py-2 text-light-on-error font-label text-label-md">Reject</button>
+            <button type="button" class="rounded-full bg-deep-plum py-2 text-light-on-primary font-label text-label-md">Mark Completed</button>
+            <button type="button" class="rounded-full border border-deep-plum py-2 text-deep-plum font-label text-label-md">Record Payment</button>
+            <button type="button" class="rounded-full border border-light-outline-variant py-2 text-deep-plum font-label text-label-md">Reschedule</button>
+            <button type="button" class="rounded-full border border-light-outline-variant py-2 text-deep-plum font-label text-label-md">Mark No Show</button>
+          </div>
+          <div class="flex gap-gutter-sm pt-2 border-t border-light-outline-variant">
+            <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="flex-1 text-center rounded-full border border-success py-2 text-success font-label text-label-md">WhatsApp Customer</a>
+            <a href="tel:+919876543210" class="flex-1 text-center rounded-full border border-deep-plum py-2 text-deep-plum font-label text-label-md">Call</a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Admin Login Overlay State -->
+    <dialog id="admin-login-modal" class="rounded-xl border-2 border-metallic-gold bg-light-surface-container-lowest p-gutter-xl max-w-md w-full shadow-2xl backdrop:bg-deep-plum/70">
+      <div class="text-center space-y-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAzmNtAFO8xbYPpxnPKJrpGiUD90e_5jx1lEx5PyBYxzXXegnT8o-6WmokdpyiZfvVWTIkl2AK03auHjMR6A__I9_smDun7BEuzQt6P2zbZ068Ou_3o3qSVQbJhs3ETn3JiZPHrp0KB26j4nFQKEgud07-oSHAi-FO5RsIRIpRo0PP9f3eMWjEYtE-ca3zmHTOGganuh8IRzEHDwLTkJRCPoBFQpOQTqvSx4kkpVeKtESQat-MDBmwS4o4" alt="Sri Bounce Logo" class="h-16 w-16 rounded-full mx-auto border border-metallic-gold object-cover" data-stitch-original-src="609a0ee180496ffc===../../uploads/whatsapp-image-2026-12-01-at-1-05-56-pm-563175.jpg">
+        <h2 class="font-headline text-headline-md text-deep-plum">Admin Authentication</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Protected route preview. In production, requires Supabase Auth &amp; server-side authorization.</p>
+        <div class="space-y-gutter-sm text-left">
+          <input type="email" placeholder="Admin Email" class="w-full rounded-md border-light-outline-variant font-body text-body-md">
+          <input type="password" placeholder="Password" class="w-full rounded-md border-light-outline-variant font-body text-body-md">
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;admin-login-modal&#39;).close()" class="w-full rounded-full bg-royal-magenta py-3 text-light-on-secondary font-label text-label-lg">Sign In to Dashboard</button>
+      </div>
+    </dialog>
+
+    <!-- Mobile Admin Drawer -->
+    <dialog id="admin-mobile-nav" class="ml-0 mr-auto my-0 h-full max-h-screen w-72 bg-deep-plum text-light-on-primary p-gutter-lg shadow-2xl backdrop:bg-light-scrim/50">
+      <div class="flex items-center justify-between pb-gutter-md border-b border-light-on-primary/10">
+        <span class="font-headline text-title-lg">Sri Bounce Admin</span>
+        <button type="button" onclick="document.getElementById(&#39;admin-mobile-nav&#39;).close()" class="text-light-on-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <nav class="flex flex-col gap-2 py-gutter-md font-label text-label-md">
+        <a href="AdminDashboard.html" class="py-2 text-metallic-gold">Dashboard &amp; Appointments</a>
+        <a href="../admin-manage/AdminBusinessManage.html" class="py-2 text-soft-blush-pink">Business Management</a>
+        <a href="../admin-advertisements/AdminAdvertisements.html" class="py-2 text-soft-blush-pink">Advertisements</a>
+      </nav>
+    </dialog>
+
+  </div>
+
+  <script>
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab').forEach(b => {
+        b.className = 'admin-tab rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-deep-plum px-gutter-md py-2 font-label text-label-md';
+      });
+      document.getElementById('tab-btn-' + tab).className = 'admin-tab rounded-full bg-deep-plum text-light-on-primary px-gutter-md py-2 font-label text-label-md';
+    }
+  </script>
+
+
+</body></html>
